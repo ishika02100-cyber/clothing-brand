@@ -1,0 +1,497 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Open+Sans:wght@300;400;600&family=Pinyon+Script&display=swap');
+
+:root {
+  --maroon: #650000;
+  --black: #1b1b1b;
+  --white: #ffffff;
+  --soft-gray: #f7f4f4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--black);
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 200 200'><g fill='none' stroke='%23650000' stroke-width='1.2' opacity='0.08'><path d='M100 40c10 20 10 40 0 60-10-20-10-40 0-60Z'/><path d='M100 40c-12 18-28 28-48 30 18-12 32-26 48-30Z'/><path d='M100 40c12 18 28 28 48 30-18-12-32-26-48-30Z'/><path d='M100 100c12 18 28 28 48 30-18-12-32-26-48-30Z'/><path d='M100 100c-12 18-28 28-48 30 18-12 32-26 48-30Z'/><path d='M100 160c10-20 10-40 0-60-10 20-10 40 0 60Z'/></g></svg>");
+  background-size: 220px;
+  background-repeat: repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--white);
+  z-index: 20;
+  border-bottom: 1px solid var(--maroon);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  gap: 1.5rem;
+}
+
+.logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.6rem;
+  color: var(--maroon);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a,
+.nav-links .dropdown-toggle {
+  color: var(--maroon);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.2rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-links .dropdown-toggle:hover {
+  border-bottom-color: var(--maroon);
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.icon-button,
+.nav-icons a {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--maroon);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--maroon);
+}
+
+.icon-button svg,
+.nav-icons svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background: var(--white);
+  border: 1px solid var(--maroon);
+  padding: 0.8rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 180px;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+.search-bar {
+  position: absolute;
+  right: 1rem;
+  top: calc(100% + 0.5rem);
+  background: var(--white);
+  border: 1px solid var(--maroon);
+  padding: 0.6rem;
+  display: none;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  min-width: 200px;
+}
+
+.search-bar button {
+  padding: 0.4rem 0.8rem;
+  background: var(--maroon);
+  color: var(--white);
+  border-radius: 4px;
+}
+
+.search-bar.active {
+  display: flex;
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--maroon);
+  padding: 0.3rem 0.6rem;
+  color: var(--maroon);
+  border-radius: 4px;
+}
+
+.hero {
+  padding: 3rem 0 2rem;
+}
+
+.carousel {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.carousel-slide {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  background: var(--soft-gray);
+  border: 1px solid var(--maroon);
+}
+
+.carousel-slide.active {
+  display: grid;
+}
+
+.slide-text h1 {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  color: var(--maroon);
+  margin-bottom: 0.8rem;
+}
+
+.slide-text p {
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.btn {
+  background: var(--maroon);
+  color: var(--white);
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2.5rem 0 1.5rem;
+}
+
+.section-heading h2 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--maroon);
+  font-size: 2rem;
+}
+
+.section-heading span {
+  color: var(--maroon);
+  font-size: 0.9rem;
+}
+
+.category-grid,
+.product-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.category-card {
+  background: var(--white);
+  border: 1px solid var(--maroon);
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.category-card h3 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--maroon);
+  font-size: 1.2rem;
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--maroon);
+  padding: 1rem;
+  display: grid;
+  gap: 0.7rem;
+  position: relative;
+}
+
+.product-card h4 {
+  font-size: 1rem;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  color: var(--maroon);
+}
+
+.product-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wishlist-toggle {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--maroon);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--maroon);
+}
+
+.wishlist-toggle.active {
+  background: var(--maroon);
+  color: var(--white);
+}
+
+.page-hero {
+  padding: 2.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--maroon);
+  font-size: 2.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.page-hero p {
+  font-size: 1rem;
+}
+
+.detail-layout {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-bottom: 2.5rem;
+}
+
+.detail-info h2 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--maroon);
+  margin-bottom: 0.6rem;
+}
+
+.detail-info .price {
+  font-size: 1.2rem;
+  color: var(--maroon);
+  margin-bottom: 0.8rem;
+}
+
+.detail-info ul {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.quantity input {
+  width: 70px;
+  padding: 0.4rem;
+  border: 1px solid var(--maroon);
+}
+
+.checkout-panel {
+  border: 1px solid var(--maroon);
+  padding: 1rem;
+  margin-top: 1.5rem;
+  display: none;
+}
+
+.checkout-panel.active {
+  display: block;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.cart-table th,
+.cart-table td {
+  border: 1px solid var(--maroon);
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.cart-table th {
+  color: var(--maroon);
+}
+
+.cart-table input {
+  width: 60px;
+  padding: 0.4rem;
+  border: 1px solid var(--maroon);
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 1.1rem;
+  color: var(--maroon);
+}
+
+.about-grid,
+.contact-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.info-card {
+  border: 1px solid var(--maroon);
+  padding: 1.5rem;
+  background: var(--white);
+}
+
+.info-card h3 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--maroon);
+  margin-bottom: 0.6rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--maroon);
+  padding: 2rem 0;
+  background: var(--white);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: center;
+}
+
+.footer-grid h3 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--maroon);
+}
+
+.newsletter {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.newsletter input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid var(--maroon);
+}
+
+.newsletter button {
+  padding: 0.6rem 1.2rem;
+  background: var(--maroon);
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 1rem;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-icons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .search-bar {
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel-slide {
+    padding: 1.2rem;
+  }
+
+  .newsletter {
+    flex-direction: column;
+  }
+}
